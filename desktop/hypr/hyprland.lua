@@ -543,4 +543,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("swhks >/tmp/swhks.log 2>&1")
 end)
 
+hl.on("config.reloaded", function()
+    hl.exec_cmd("clippers watch")
+end)
+
 -- }}} 8. AUTOSTARTED PROGRAMS

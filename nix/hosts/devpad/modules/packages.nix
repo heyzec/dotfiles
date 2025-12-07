@@ -88,6 +88,7 @@
       custom.gocryptfs-scripts
       custom.wasg
       inputs.wayland-displays.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.clippers.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       ##### Containerisation and Virtualisation #####
       virt-manager # frontend for qemu (virtualisation.libvirtd.enable)
