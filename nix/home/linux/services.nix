@@ -58,29 +58,4 @@
   };
 
   services.hypridle.enable = true;
-
-  # See https://wiki.hyprland.org/Useful-Utilities/Clipboard-Managers/
-  services.cliphist = {
-    enable = true;
-    allowImages = true;
-  };
-  systemd.user.services.wl-clip-persist = {
-    Unit = {
-      Description = "Keep Wayland clipboard even after programs close";
-      After = ["graphical-session.target"];
-      PartOf = ["graphical-session.target"];
-    };
-
-    Service = {
-      Type = "simple";
-      # Don't use primary keyboard, only regular
-      # https://github.com/Linus789/wl-clip-persist/issues/3
-      ExecStart = "${pkgs.wl-clip-persist}/bin/wl-clip-persist --clipboard regular";
-      Restart = "on-failure";
-    };
-
-    Install = {
-      WantedBy = ["graphical-session.target"];
-    };
-  };
 }

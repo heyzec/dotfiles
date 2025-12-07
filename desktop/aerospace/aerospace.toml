@@ -19,6 +19,10 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application" (cmd-h) feature
 
+after-startup-command = [
+    'exec-and-forget clippers watch'
+]
+
 [key-mapping]
     preset = 'qwerty'
 
@@ -130,6 +134,8 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
 
     ## Launch // Print screen via Macshot // <⎇ > P ##
     alt-p = 'exec-and-forget open macshot://capture'
+
+    alt-c = 'exec-and-forget clippers list | choose -x ::: | clippers pick'
     # }}}
 
     alt-backtick = 'mode service'
