@@ -20,6 +20,10 @@
       url = "github:heyzec/wayland-displays/next";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    clippers = {
+      url = "github:heyzec/clippers/next";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {self, ...} @ inputs: let

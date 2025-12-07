@@ -36,6 +36,27 @@
         "type": "github"
       }
     },
+    "clippers": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1778220780,
+        "narHash": "sha256-jL3dj4our8jkl2RBUOZPfD4dtHdjoGSi+q7ATMDgdR8=",
+        "owner": "heyzec",
+        "repo": "clippers",
+        "rev": "adeeb39036d2280c081be97ed2501cc5573ab4c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heyzec",
+        "ref": "next",
+        "repo": "clippers",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib_2"
@@ -195,6 +216,7 @@
     },
     "root": {
       "inputs": {
+        "clippers": "clippers",
         "home-manager": "home-manager",
         "nix-colors": "nix-colors",
         "nix-darwin": "nix-darwin",
