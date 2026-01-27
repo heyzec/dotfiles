@@ -9,5 +9,6 @@
     # macshot # better alternative to flameshot, but not available on nixpkgs
     claude-code
     custom.happy-coder
+    custom.clippers
   ];
 }

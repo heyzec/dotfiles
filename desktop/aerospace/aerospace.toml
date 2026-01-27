@@ -130,7 +130,9 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
     ## Launch // Print screen via Macshot // <⎇ > P ##
     alt-p = 'exec-and-forget open macshot://capture'
 
-    alt-b = 'exec-and-forget /Users/SIPSS0377/Documents/Bruno/switcher.sh'
+    alt-c = 'exec-and-forget clippers list | choose -x ::: | clippers pick'
+
+    alt-b = 'exec-and-forget ~/hacks/mars/mars.sh "$HOME/Documents/Bruno/HTTP Gateway"'
     # }}}
 
     alt-backtick = 'mode service'
