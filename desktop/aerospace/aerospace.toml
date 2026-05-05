@@ -129,6 +129,8 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
 
     ## Launch // Print screen via Macshot // <⎇ > P ##
     alt-p = 'exec-and-forget open macshot://capture'
+
+    alt-b = 'exec-and-forget /Users/SIPSS0377/Documents/Bruno/switcher.sh'
     # }}}
 
     alt-backtick = 'mode service'
