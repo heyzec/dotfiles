@@ -12,7 +12,7 @@ buildNpmPackage (finalAttrs: {
     "^serve.js$"
   ];
 
-  npmDepsHash = "sha256-mBjEgnanuULzo4HsKGjOwWikvHZAmOhbwykb8R/vtD0=";
+  npmDepsHash = "sha256-OyglRDWlKpJZC0Ro8r2DCMG6dKWmOR0Zkx8t26/FMdE=";
   dontNpmBuild = true;
 
   meta.mainProgram = "serve";

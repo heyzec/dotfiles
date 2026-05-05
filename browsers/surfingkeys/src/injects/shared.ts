@@ -38,3 +38,42 @@ export function injectWithTm(match: string | RegExp, callback: Function): void {
     });
   }
 }
+
+// setTimeout(() => {
+// }, 2000)
+//
+// injectWithTm("https://dbportal2.shopee.io/*", () => {
+//
+//   function rewrite(query: string): string {
+//     // return query
+//     return "SELECT 1 FROM promotion_chatgpt_tab LIMIT 1;"
+//   }
+//
+//
+//
+//   const originalOpen = XMLHttpRequest.prototype.open;
+//   const originalSend = XMLHttpRequest.prototype.send;
+//
+//   XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+//     this._method = method;
+//     this._url = url;
+//     return originalOpen.apply(this, [method, url, ...rest]);
+//   };
+//
+//
+//   XMLHttpRequest.prototype.send = function(body) {
+//     let newBody = body;
+//     if (this._url.endsWith("validate_multi_query")) {
+//       const json = JSON.parse(body as string);
+//       json.sql_text = rewrite(json.sql_text);
+//       newBody = JSON.stringify(json);
+//     } else if (this._url.endsWith("create_multi_query_task")) {
+//       const json = JSON.parse(body as string);
+//       json.sql_text = rewrite(json.sql_text);
+//       newBody = JSON.stringify(json);
+//     }
+//
+//     return originalSend.call(this, newBody);
+//   };
+//
+// })
