@@ -47,11 +47,14 @@
         "heyzec" = mkHmConfig "heyzec" {modules = [./nix/home];};
       }
       // (
-        if (builtins.hasAttr "private" inputs)
-        then {
-          "${(import nix/settings.crypt.nix).darwin.username}" = mkHmConfig "darwin" {modules = [./nix/home];};
-        }
-        else {}
+        let
+          evaled = builtins.tryEval (import ./nix/settings.crypt.nix);
+        in
+          if evaled.success
+          then {
+            "${evaled.value.darwin.username}" = mkHmConfig "darwin" {modules = [./nix/home];};
+          }
+          else {}
       );
 
     darwinConfigurations = {
