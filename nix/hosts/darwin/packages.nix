@@ -18,6 +18,7 @@
     claude-code
     custom.happy-coder
     localsend
+    ice-bar
 
     # General Dev Tools
     vscode
@@ -33,6 +34,7 @@
     # Shopee Internal Tools
     shopee.smc
     shopee.spkit-cli
+    shopee.spcli
     shopee.skynet-cli
     shopee.skynet-gen
     shopee.skynet-base
