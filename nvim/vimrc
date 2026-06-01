@@ -120,11 +120,6 @@ if !exists('g:vscode')
     nnoremap <expr> k v:count == 0 ? 'gk' : 'k'
     nnoremap gj j
     nnoremap gk k
-else
-    " gj and gk will be remapped by vscode-neovim
-    " https://github.com/vscode-neovim/vscode-neovim/blob/master/runtime/vscode/overrides/vscode-motion.vim
-    nmap <expr> j v:count == 0 ? "<Cmd>call VSCodeNotify('cursorMove', { 'to': 'down', 'by': 'wrappedLine', 'value': v:count1 })<CR>" : "j"
-    nmap <expr> k v:count == 0 ? "<Cmd>call VSCodeNotify('cursorMove', { 'to': 'up', 'by': 'wrappedLine', 'value': v:count1 })<CR>" : "k"
 endif
 
 " make Y more consistent - yank till end (like D and C)
@@ -208,3 +203,9 @@ endif
 " }}}
 
 " }}} 3. KEYMAPPINGS
+
+" https://github.com/vscode-neovim/vscode-neovim/issues/2511
+set stl=%#
+
+" https://vi.stackexchange.com/questions/34978/ctrl-a-and-ctrl-x-doing-the-opposite-of-what-they-should
+set nrformats+=blank

@@ -1,20 +1,34 @@
 {
+  power.sleep.display = 10;
+
   system.defaults = {
     # Only ask for password if running for longer than 10 seconds
     screensaver.askForPasswordDelay = 10;
 
     dock = {
       autohide = true;
-
       # https://apple.stackexchange.com/a/70598
       autohide-delay = 0.0;
       autohide-time-modifier = 0.4;
+
+      show-recents = false;
 
       # https://nikitabobko.github.io/AeroSpace/guide#a-note-on-mission-control
       expose-group-apps = true;
 
       # Disable hot corner action for bottom-right (defaults to Quick Note)
       wvous-br-corner = 1;
+
+      persistent-apps = [
+        # Finder
+        # Launchpad
+        "/Applications/Nix Apps/Brave Browser.app"
+        "/Applications/Nix Apps/kitty.app"
+        "/Applications/Nix Apps/Visual Studio Code.app"
+        "/Applications/Nix Apps/Bruno.app"
+        "/Applications/SeaTalk.app"
+        "/Applications/Obsidian.app"
+      ];
     };
 
     WindowManager = {

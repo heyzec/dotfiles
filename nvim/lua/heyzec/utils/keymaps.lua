@@ -171,9 +171,9 @@ end
 ---Configures multiple mappings in a form of a nested table
 ---@param mappings table
 M.map_table = function(mappings)
-  if not vim.g.vscode then
-    whichkey = require 'which-key'
-  end
+  -- if not vim.g.vscode then
+  --   whichkey = require 'which-key'
+  -- end
   map_table_helper(mappings, {})
 end
 

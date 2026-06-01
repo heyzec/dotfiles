@@ -9,10 +9,12 @@
   ];
 
   launchd = {
+    # launchctl print system/org.nixos.<name>
     daemons = {
       ##### Keyboard #####
       # Kanata, a keyboard remapper
-      # Ensure /run/current-system/sw/bin/kanata is whitelisted in Security & Privacy > Accessibility
+      # Ensure /run/current-system/sw/bin/kanata is whitelisted in Security & Privacy > Accessibility (need to redo after each update)
+      # sudo launchctl kickstart -k system/org.nixos.kanata
       kanata = {
         command = "${pkgs.kanata}/bin/kanata --cfg '${userSettings.homeDir}/Library/Application Support/kanata/kanata.kbd'";
         serviceConfig = {

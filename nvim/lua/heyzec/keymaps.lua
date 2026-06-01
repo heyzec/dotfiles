@@ -118,9 +118,12 @@ local goto_next_diagnostic = action('💬 Goto Next Diagnostic', nil, vscode 'ed
 
 -- Info
 local show_hover = action('💬 Hover', function()
-  require('hover').hover()
+  require('hover').open()
 end, vscode 'editor.action.showHover')
-local signature_help = action('💬 Signature Help', vim.lsp.buf.signature_help)
+-- local signature_help = action('💬 Signature Help', vim.lsp.buf.signature_help)
+local signature_help = action('💬 Signature Help', function()
+  require('hover').enter()
+end)
 
 -- Searches
 local search_document_symbols = action('💬 Document Symbols', '<Cmd>Telescope lsp_document_symbols<CR>', vscode 'workbench.action.gotoSymbol')

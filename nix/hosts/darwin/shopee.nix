@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   launchd = {
+    # launchctl print gui/$(id -u)/org.nixos.<name>
     agents = {
       spex-socket = {
         command = "${pkgs.socat}/bin/socat -d -d -d UNIX-LISTEN:/tmp/spex.sock,reuseaddr,fork TCP:agent-tcp.spex.test.shopee.io:9299";
