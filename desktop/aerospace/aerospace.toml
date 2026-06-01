@@ -19,6 +19,12 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application" (cmd-h) feature
 
+after-startup-command = [
+    'exec-and-forget nix shell nixpkgs#jankyborders --command borders active_color=0xff348291 inactive_color=0xff616b76 width=5.0',
+    'exec-and-forget clippers watch 2>&1 >/tmp/clippers.log'
+]
+
+
 [key-mapping]
     preset = 'qwerty'
 
@@ -94,14 +100,18 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
 
     # 4. MORE WM BINDINGS {{{
 
-    alt-enter = '''exec-and-forget open -na alacritty'''
+    # -1: so that kitty reuses process (and hence only one macOS dock icon)
+    # -d: otherwise working directory of aerospace is /
+    alt-enter = 'exec-and-forget kitty -1 -d $HOME'
+    # alt-enter = 'exec-and-forget "/Applications/Nix Apps/kitty.app/Contents/MacOS/kitty"'
+    # alt-enter = 'exec-and-forget open "/Applications/Nix Apps/kitty.app"' # will not open more than one
 
     ## Modify // Window Fullscreen Toggle // <⎇ > F ##
     alt-f = 'fullscreen --no-outer-gaps'
     ## Modify // Window Floating Toggle // <⎇ ><Shift> F ##
     alt-shift-f = 'layout floating tiling'
 
-    alt-tab = 'workspace-back-and-forth'
+    alt-tab = 'focus-monitor --wrap-around next'
     alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
     alt-minus = 'resize smart -50'
@@ -126,7 +136,7 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
     # (In linux we use swhkd for this purpose)
 
     ## Launch // Dotfiles Editor // <⎇ > O ##
-    alt-o = 'exec-and-forget sh -c "TERMINAL=alacritty EDITOR=nvim ~/dotfiles/scripts/dotsman/dotsman.sh dmenu choose"'
+    alt-o = 'exec-and-forget sh -c "TERMINAL=alacritty EDITOR=nvim ~/dotfiles/scripts/dotsman/dotsman.sh edit -spawn choose"'
 
     ## Launch // Print screen via Macshot // <⎇ > P ##
     alt-p = 'exec-and-forget open macshot://capture'
@@ -157,4 +167,18 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
 [exec.env-vars]
     # Add Nix and Homebrew to PATH
     PATH = '/run/current-system/sw/bin:${HOME}/.nix-profile/bin:/opt/homebrew/bin:/usr/bin:${PATH}'
+
+[[on-window-detected]]
+    if.app-id = 'com.cisco.anyconnect.gui'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'com.brave.Browser'
+    if.window-title-regex-substring = 'Untitled' # assume popup windows use this title
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'org.libreoffice.script'
+    if.window-title-regex-substring = 'Enter Password'
+    run = 'layout floating'
 
