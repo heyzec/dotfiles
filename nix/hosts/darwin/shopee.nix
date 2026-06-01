@@ -11,6 +11,32 @@
           StandardErrorPath = "/tmp/spex.log";
         };
       };
+      release-verify-proxy = let
+        folder = "/Users/SIPSS0377/hacks/release-verify-proxy";
+      in {
+        command = "/usr/bin/python3 ${folder}/main.py";
+
+        serviceConfig = {
+          WorkingDirectory = folder;
+          KeepAlive = true;
+          RunAtLoad = true;
+          # StandardOutPath = "/tmp/release-verify-proxy.log";
+          # StandardErrorPath = "/tmp/release-verify-proxy.log";
+        };
+      };
+      softly = let
+        folder = "/Users/SIPSS0377/hacks/softly";
+      in {
+        command = "./result/bin/softly --gas.config plus.yml";
+
+        serviceConfig = {
+          WorkingDirectory = folder;
+          KeepAlive = true;
+          RunAtLoad = true;
+          StandardOutPath = "/tmp/softly.log";
+          StandardErrorPath = "/tmp/softly.log";
+        };
+      };
     };
   };
 }
