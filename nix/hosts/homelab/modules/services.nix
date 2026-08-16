@@ -14,5 +14,10 @@
         "disable-user-service-publishing" = false;
       };
     };
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
   };
 }
