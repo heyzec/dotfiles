@@ -27,9 +27,9 @@ if has exa; then
 	alias ls='' && unalias ls
 	function ls() {
 		if [ $# -eq 0 ]; then
-			exa --color=auto --icons --sort=type
+			exa --color=auto --icons=auto --sort=type
 		else
-			exa --color=auto --icons $@
+			exa --color=auto --icons=auto "$@"
 		fi
 	}
 fi

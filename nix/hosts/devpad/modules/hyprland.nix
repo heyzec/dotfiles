@@ -22,7 +22,7 @@
   systemd.user.services = {
     "wayland-displays" = {
       script = ''
-        ${inputs.wayland-displays.packages.${pkgs.system}.default}/bin/wayland-displays --server
+        ${inputs.wayland-displays.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/wayland-displays --server
       '';
       wantedBy = ["graphical-session.target"];
       after = ["graphical-session.target"];

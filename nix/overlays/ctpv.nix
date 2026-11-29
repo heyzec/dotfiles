@@ -6,7 +6,7 @@ final: prev: let
 in {
   ${name} = prev.${name}.overrideAttrs (finalAttrs: prevAttrs: {
     CFLAGS =
-      if final.stdenv.isAarch64
+      if final.stdenv.hostPlatform.isAarch64
       then ["-fsigned-char"]
       else [];
 

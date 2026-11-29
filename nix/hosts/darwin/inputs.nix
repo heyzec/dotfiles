@@ -48,17 +48,36 @@
     };
   };
 
-  # The Karabiner driver needs to be at least 6.0.0. This overlay can be removed in the future.
-  nixpkgs.overlays = [
-    (self: super: {
-      karabiner-elements = super.karabiner-elements.overrideAttrs (old: {
-        version = "15.4.0";
+  # Kanata can boot-loop if permission is missing.
+  # Check that kanata is running, warn if otherwise.
+  system.activationScripts.postActivation.text =
+    # bash
+    ''
+      kanata_pid() {
+        launchctl print system/org.nixos.kanata | awk '$1 == "pid" {print $3}'
+      }
 
-        src = super.fetchurl {
-          inherit (old.src) url;
-          hash = "sha256-VOIi5TPOp71o59vSxNztiZgseAA9Dqd8bC/8UhpFzKE=";
-        };
-      });
-    })
-  ];
+      # Seconds since the process started, from ps etime ([[dd-]hh:]mm:ss)
+      kanata_age() {
+        ps -o etime= -p "$1" | awk '{
+          t = $1; d = 0
+          if (index(t, "-")) { split(t, a, "-"); d = a[1]; t = a[2] }
+          n = split(t, p, ":"); s = 0
+          for (i = 1; i <= n; i++) s = s * 60 + p[i]
+          print d * 86400 + s
+        }'
+      }
+
+      pid=$(kanata_pid)
+      if [[ -n "$pid" ]]; then
+        age=$(kanata_age "$pid")
+        if (( age < 2 )); then
+          sleep $((2 - age))
+        fi
+      fi
+
+      if [[ -z "$pid" || "$(kanata_pid)" != "$pid" ]]; then
+        echo "kanata: CRASH LOOP or not running (pid '$pid')" >&2
+      fi
+    '';
 }

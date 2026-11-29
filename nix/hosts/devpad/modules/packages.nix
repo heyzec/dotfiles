@@ -87,7 +87,7 @@
       wl-color-picker # simple color picker with GUI
       custom.gocryptfs-scripts
       custom.wasg
-      inputs.wayland-displays.packages.${pkgs.system}.default
+      inputs.wayland-displays.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       ##### Containerisation and Virtualisation #####
       virt-manager # frontend for qemu (virtualisation.libvirtd.enable)

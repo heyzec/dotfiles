@@ -13,14 +13,12 @@ in {
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
+    package = null;
+    portalPackage = null;
+    systemd.enable = false; # Conflicts with UWSM, which manages the session (see withUWSM)
   };
   xdg.configFile."hypr/hyprland.lua" = {
     text = ''
-      -- This line is what wayland.windowManager.hyprland module would generate
-      hl.on("hyprland.start", function()
-          hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
-      end)
-
       -- source=${colors-config-path}
       dofile("${main-config-path}")
 
