@@ -1,7 +1,7 @@
 #!/bin/sh
-# Toggle floating scratchpad with a edge case:
+# Toggle floating scratchpad with an edge case:
 # if app exists on another workspace toggle that workspace instead.
-# Useful because mental overhead less that the shortcut alawys summons app, regardless of its loaction
+# Useful because mental overhead less that the shortcut alawys summons app, regardless of its location
 # Improvement over the bind of:
 # bind = $mainMod, <bind>, togglespecialworkspace, "$workspace_name"
 
@@ -14,11 +14,12 @@ if [ "$running" != "" ] && [ "$running" -ge 0 ]; then
 	# Edge case
 	active=$(hyprctl activeworkspace -j | jq '.id')
 	if [ "$active" -ne "$running" ]; then
-		hyprctl dispatch workspace "$running"
+		hyprctl dispatch "hl.dsp.focus({ workspace = '$running' }))"
 	else
-		hyprctl dispatch focuscurrentorlast
+		hyprctl dispatch "hl.dsp.focus({ last = true }))"
+
 	fi
 else
 	# Normal case
-	hyprctl dispatch togglespecialworkspace "$workspace_name"
+	hyprctl dispatch "hl.dsp.workspace.toggle_special('$workspace_name')"
 fi
