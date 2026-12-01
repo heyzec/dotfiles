@@ -34,8 +34,8 @@
     audacity # (C.3.8) audio editor
 
     ##### F. Utilities #####
-    # (F.3) Development
-    bruno # REST API client
+    herdr-desktop # (F.1.4) terminal multiplexer for AI coding agents
+    bruno # (F.3.16) REST API client
 
     # broken on 26.05
     # bottles # (F.6.21) graphical Wine manager
