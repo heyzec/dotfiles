@@ -77,9 +77,9 @@ in {
         ms-python.vscode-pylance
         ms-python.debugpy
       ]);
-      # "TypeScript" = mkProfile "TypeScript" (with pkgs.vscode-extensions; [
-      #   yoavbls.pretty-ts-errors
-      # ]);
+      "TypeScript" = mkProfile "TypeScript" (with pkgs.vscode-extensions; [
+        yoavbls.pretty-ts-errors
+      ]);
       # "C" = mkProfile "C" (with pkgs.vscode-extensions; [
       #   llvm-vs-code-extensions.vscode-clangd
       # ]);
