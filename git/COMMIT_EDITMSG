@@ -5,7 +5,9 @@
 # BODY: Explain *what* and *why* (not *how*)
 # Wrap at 72 chars.                                                    |
 #
-# FOOTER: Co-authored-by: name <name@example.com>
+# FOOTER: Fixes: <12-char sha> ("<subject of commit that introduced the bug>")
+#         Co-authored-by: name <name@example.com>
+# (get sha with `git log -1 --abbrev=12 --format='%h ("%s")' <sha>`)
 #
 # Commit message types:
 # fix:      a bug fix (correlates with PATCH)
