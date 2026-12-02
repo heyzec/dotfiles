@@ -114,9 +114,10 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
 
     # 5. SCRATCHPADS {{{
 
+    # Use center.scpt that wraps aerospace-scratchpad
     # aerospace-scratchpad is only available via Homebrew
-    cmd-ctrl-alt-w = "exec-and-forget aerospace-scratchpad show SeaTalk"
-    cmd-ctrl-alt-e = "exec-and-forget aerospace-scratchpad show Obsidian"
+    cmd-ctrl-alt-w = "exec-and-forget osascript $HOME/dotfiles/scripts/aerospace/center.scpt SeaTalk"
+    cmd-ctrl-alt-e = "exec-and-forget osascript $HOME/dotfiles/scripts/aerospace/center.scpt Obsidian"
 
     # }}}
 
