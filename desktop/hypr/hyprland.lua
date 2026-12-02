@@ -472,6 +472,14 @@ hl.window_rule({
 	float = true,
 })
 
+-- Android Emulator (both the device window and its control panel)
+hl.window_rule({
+	match = {
+		class = "Emulator",
+	},
+	float = true,
+})
+
 hl.window_rule({ -- TODO: Remove
 	match = {
 		class = "chromium-browser",
