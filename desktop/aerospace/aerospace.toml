@@ -127,9 +127,8 @@ automatically-unhide-macos-hidden-apps = true # Disable macOS "Hide application"
     ## Launch // Dotfiles Editor // <⎇ > O ##
     alt-o = 'exec-and-forget sh -c "TERMINAL=alacritty EDITOR=nvim ~/dotfiles/scripts/dotsman/dotsman.sh dmenu choose"'
 
-    ## Launch // Print screen via Flameshot // <⎇ > P ##
-    alt-p = 'exec-and-forget osascript ~/dotfiles/scripts/flameshot.scpt'
-
+    ## Launch // Print screen via Macshot // <⎇ > P ##
+    alt-p = 'exec-and-forget open macshot://capture'
     # }}}
 
     alt-backtick = 'mode service'

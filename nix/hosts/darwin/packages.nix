@@ -6,7 +6,7 @@
     git-crypt
     terminal-notifier # alternative to notify-send
     choose-gui # current alternative to rofi
-    flameshot
+    # macshot # better alternative to flameshot, but not available on nixpkgs
     claude-code
     custom.happy-coder
   ];
