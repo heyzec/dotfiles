@@ -44,8 +44,11 @@
         file #     # needed by lf
         ##### lf #####
         starship # # shell prompt customization
+        jj-starship
         ##### git #####
         diffr #    # (F.2.5.1) word-level diff highlighter
+
+        btop
 
         ##### Network #####
         wget # (B.4.1.1) download files
@@ -64,6 +67,7 @@
 
         ##### Development #####
         git #   # (F.3.2) the information manager from hell
+        jujutsu # (F.3.2) modern VCS compatible with git
         jq #    # (F.3.12) JSON processor
         ijq #   # (F.3.12) interactive jq
         lazygit # (Git#Graphical_front-ends) TUI for git
