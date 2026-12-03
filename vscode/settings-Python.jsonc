@@ -21,7 +21,7 @@
   "editor.smoothScrolling": true,
   "editor.stickyScroll.enabled": true,
   "extensions.autoCheckUpdates": false,
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
   "extensions.experimental.affinity": {"asvetliakov.vscode-neovim":1},
   "files.autoSave": "afterDelay",
   "files.insertFinalNewline": false,

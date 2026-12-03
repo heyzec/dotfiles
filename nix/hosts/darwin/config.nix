@@ -22,6 +22,7 @@ in {
     NH_DARWIN_FLAKE = userSettings.flakeDir;
   };
 
+  # End users can customise extraActivation, preActivation and postActivation
   system.activationScripts.extraActivation.text =
     # bash
     ''

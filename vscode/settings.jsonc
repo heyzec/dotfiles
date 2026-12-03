@@ -55,7 +55,7 @@
   "debug.toolBarLocation": "commandCenter",
   // Version of VSCode installed by NixOS may not be the latest, and extensions may not backward compatible
   "extensions.autoCheckUpdates": false,
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
   "update.mode": "none",
   // Tell vscode not to intercept some control sequences used by vim
   "terminal.integrated.commandsToSkipShell": [

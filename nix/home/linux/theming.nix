@@ -38,6 +38,7 @@
       cursorSize = 20;
     in {
       home.pointerCursor = {
+        enable = true;
         # General config
         package = pkgs.bibata-cursors;
         name = cursorName;

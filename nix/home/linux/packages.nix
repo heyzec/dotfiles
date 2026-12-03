@@ -21,9 +21,9 @@
     karere #               # Unofficial WhatsApp client
     webcord #              # Alternative Discord client
     teams-for-linux
-    zoom
+    # zoom # package is broken
 
-    tartube-yt-dlp # (B.4.1.2) frontend for yt-dlp, a maintained fork of youtube-dl
+    tartube # (B.4.1.2) frontend for yt-dlp, a maintained fork of youtube-dl
     yt-dlp # (B.4.1.1) download youtube videos
 
     linux-wifi-hotspot

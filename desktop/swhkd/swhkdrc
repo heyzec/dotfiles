@@ -65,11 +65,9 @@ Shift + {XF86MonBrightnessUp, XF86MonBrightnessDown}
 # Current workaround for https://github.com/flameshot-org/flameshot/issues/2848#issuecomment-1199796142
 @Print
     grimblast --freeze copy area
-    # Flameshot not working
-    # flameshot gui --raw | copyq copy image/png -
 Shift+@Print
-    # flameshot gui
-    GRIMBLAST_EDITOR='swappy -f' grimblast --freeze edit area
+    # redirect stderr because editor doesn't launch otherwise
+    GRIMBLAST_EDITOR='swappy -f' grimblast --freeze edit area 2>/dev/null
 
 ## Launch // Logout Menu // <><Shift><Esc> ##
 super + shift + escape

@@ -61,7 +61,7 @@
   "editor.smoothScrolling": true,
   "editor.stickyScroll.enabled": true,
   "extensions.autoCheckUpdates": false,
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
   "files.autoSave": "afterDelay",
   "files.insertFinalNewline": false,
   "files.trimFinalNewlines": false,

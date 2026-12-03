@@ -18,7 +18,7 @@
 
   config = let
     ifLinux = pkg:
-      if pkgs.stdenv.isLinux
+      if pkgs.stdenv.hostPlatform.isLinux
       then pkg
       else null;
 
