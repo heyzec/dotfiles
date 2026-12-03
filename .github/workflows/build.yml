@@ -5,14 +5,14 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v5
       - name: Install QEMU
         # Needed for cross-compilation
         # See https://discourse.nixos.org/t/nix-github-actions-aarch64/11034/4
         run: |
-          sudo apt-get install -y qemu-user-static
+          sudo apt-get install -y qemu-user-binfmt
       - name: Nothing but Nix (reclaim space on runner)
         uses: wimpysworld/nothing-but-nix@main
       - name: Install Nix
