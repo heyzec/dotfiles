@@ -46,36 +46,47 @@ fi
 ###############################################################################
 # 3. Shorthands
 ###############################################################################
-alias ..='cd ..'
-alias ...='cd ../..'
-alias ....='cd ../../..'
-alias reload="exec $SHELL -l"
-
 # /bin/open exists on MacOS but not Linux
 if ! command -v open &>/dev/null; then
 	alias open='xdg-open'
 fi
 
-
-# alias vim='nvim'
-alias pwdc='echo -n $(pwd) | wl-copy'
-
-
-if has lf; then
-	function lf() {
-		local tmp="/tmp/LF_LAST_DIR_PATH"
-		command lf "$@"
-		if [ ! -f "$tmp" ]; then
-			return
-		fi
-
-		local dir="$(cat "$tmp")"
-		rm -f "$tmp"
-		cd "$dir"
-	}
+# Copy and paste aliases
+# (paste is the name of a standard Unix utility; use yank/put)
+if has wl-copy; then
+	alias yank='wl-copy'
+	alias put='wl-paste'
+elif has pbcopy; then
+	alias yank='pbcopy'
+	alias put='pbpaste'
 fi
 
-alias dots="$HOME/dotfiles/edit -here fzf"
+# Common aliases
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias reload="exec $SHELL -l"
+alias pwdc='echo -n $(pwd) | yank'
+
+# Find process by name
+alias psg='ps aux | grep -v grep | grep -i'
+
+# Check which process is using a port (TCP)
+if has lsof; then
+	port() { lsof -i ":$1"; }
+elif has ss; then
+	port() { ss -ltnp "sport = :$1"; }
+fi
+
+# ZSH's global aliases feature
+if [ -n "${ZSH_VERSION-}" ]; then
+	alias -g C="| yank"
+	alias -g H='| head'
+	alias -g L='| less'
+	alias -g G='| grep'
+	alias -g W='| wc -l'
+	alias -g J='| jq .'
+fi
 
 
 ###############################################################################
@@ -110,5 +121,50 @@ function back() {
 	nohup "$@" &> /dev/null &
 }
 
+###############################################################################
+# 5. Custom / Advanced wrappers
+###############################################################################
 
-# vim: set noexpandtab:
+# My dotfiles: invoke dotsman editor
+alias dots="$HOME/dotfiles/edit -here fzf"
+
+# lf: make shell cd to folder (requires config in lfrc)
+if has lf; then
+	function lf() {
+		local tmp="/tmp/LF_LAST_DIR_PATH"
+		command lf "$@"
+		if [ ! -f "$tmp" ]; then
+			return
+		fi
+
+		local dir="$(cat "$tmp")"
+		rm -f "$tmp"
+		cd "$dir"
+	}
+fi
+
+# git: nudge towards --force-with-lease
+function git() {
+	if [ "$1" = "push" ]; then
+		local arg
+		local -a args=(push)
+		for arg in "${@:2}"; do
+			case "$arg" in
+				-fl)
+					args+=(--force-with-lease)
+					;;
+				-f*|-[!-]*f*)
+					echo "use -fl / --force-with-lease instead (or --force if you really mean it)" >&2
+					return 1
+					;;
+				*)
+					args+=("$arg")
+					;;
+			esac
+		done
+		set -- "${args[@]}"
+	fi
+	command git "$@"
+}
+
+# vim: set ts=4 sw=4:
