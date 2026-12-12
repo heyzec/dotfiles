@@ -40,7 +40,7 @@ else
     },
   })
 end
-define_formatter('nix', 'alejandra')
+define_formatter('nix', 'alejandra') -- or nixfmt
 
 -- Config files
 -- from hrsh7th/vscode-langservers-extracted
@@ -72,7 +72,10 @@ define_server('yamlls', function()
   }
 end)
 
-define_formatter('python', 'isort', 'black')
+-- Python
+define_server 'basedpyright'
+define_formatter('python', 'ruff_organize_imports', 'ruff_format')
+-- define_formatter('python', 'isort', 'black')
 
 -- C++
 define_server 'clangd'
