@@ -1,0 +1,38 @@
+--- a/cut-n-paste/zoom-control/ephy-zoom-control.c
++++ b/cut-n-paste/zoom-control/ephy-zoom-control.c
+@@ -80,9 +80,13 @@
+ sync_zoom_cb (EphyZoomControl *control, GParamSpec *pspec, gpointer data)
+ {
+ 	EphyZoomControlPrivate *p = control->priv;
++	gint n_rows;
+ 	guint index;
+ 
++	n_rows = gtk_tree_model_iter_n_children (gtk_combo_box_get_model (p->combo), NULL);
+ 	index = ephy_zoom_get_zoom_level_index (p->zoom);
++	if ((gint) index >= n_rows)
++		index = n_rows - 1;
+ 
+ 	g_signal_handler_block (p->combo, p->handler_id);
+ 	gtk_combo_box_set_active (p->combo, index);
+--- a/libdocument/ev-document-misc.c
++++ b/libdocument/ev-document-misc.c
+@@ -353,6 +353,8 @@
+ 
+ 	/*diagonal in inches*/
+ 	di = hypot (gdk_monitor_get_width_mm(monitor), gdk_monitor_get_height_mm (monitor)) / 25.4;
++	if (di <= 0)
++		return 96.0;
+ 
+ 	return (dp / di);
+ }
+--- a/shell/ev-window.c
++++ b/shell/ev-window.c
+@@ -409,6 +409,8 @@
+ 		display = gdk_display_get_default();
+ 		monitor = gdk_display_get_primary_monitor (display);
+ 	}
++	if (!monitor)
++		monitor = gdk_display_get_primary_monitor (display);
+ 	return ev_document_misc_get_monitor_dpi (monitor);
+ }
+ 
